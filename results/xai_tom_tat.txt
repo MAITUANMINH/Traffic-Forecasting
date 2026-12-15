@@ -1,0 +1,35 @@
+========================================================================
+ XAI 1: TẦM QUAN TRỌNG ĐẶC TRƯNG THEO HOÁN VỊ (300 cửa sổ test, 2 lần hoán vị mỗi cửa sổ)
+========================================================================
+BigST gốc: MAE khi giữ nguyên đầu vào = 1.5037
+   hoán vị "Tốc độ 12 bước gần nhất": MAE 2.4845  (tăng +0.9808 = +65.2%)
+   hoán vị "Giờ trong ngày và thứ": MAE 1.9396  (tăng +0.4359 = +29.0%)
+   hoán vị "Đặc trưng dài hạn h_long": MAE 4.7684  (tăng +3.2647 = +217.1%)
+   hoán vị "Đặc trưng chu kỳ h_pe": MAE 1.5256  (tăng +0.0219 = +1.5%)
+BigST cải tiến (A+B): MAE khi giữ nguyên đầu vào = 1.4944
+   hoán vị "Tốc độ 12 bước gần nhất": MAE 5.7627  (tăng +4.2683 = +285.6%)
+   hoán vị "Giờ trong ngày và thứ": MAE 1.8627  (tăng +0.3683 = +24.6%)
+   hoán vị "Đặc trưng dài hạn h_long": MAE 1.8101  (tăng +0.3156 = +21.1%)
+   hoán vị "Đặc trưng chu kỳ h_pe": MAE 1.5278  (tăng +0.0334 = +2.2%)
+========================================================================
+ XAI 2: GIẢI THÍCH MỘT DỰ BÁO - cảm biến 6072, ngày 2, giờ 05:25
+        (dự báo tốc độ 60 phút tới; đường cơ sở = tốc độ trung bình toàn mạng)
+========================================================================
+Thực tế sau 60 phút: 14.2 dặm/giờ; tốc độ hiện tại: 77.4; số nút kề trên đường: 4
+BigST gốc: dự báo 60 phút = -32.9; với đường cơ sở = -34.9; tổng attribution = +2.19 (so với +2.07, lệch 5.4% - nên dưới 10%)
+   Bước đóng góp nhiều nhất của chính cảm biến: 0 phút (-4.83 dặm/giờ)
+   Chia sẻ |attribution|: chính nó 26.4%, nút kề trên đường 0.3%, các nút còn lại 73.3%
+   Mỗi nút kề đóng góp trung bình gấp 0.9 lần một nút không kề
+   5 cảm biến khác ảnh hưởng nhiều nhất: 5765, 4392, 1514, 8944, 4175
+BigST cải tiến (A+B): dự báo 60 phút = -46.2; với đường cơ sở = -29.4; tổng attribution = -16.77 (so với -16.81, lệch 0.2% - nên dưới 10%)
+   Bước đóng góp nhiều nhất của chính cảm biến: 0 phút (-10.54 dặm/giờ)
+   Chia sẻ |attribution|: chính nó 25.8%, nút kề trên đường 7.2%, các nút còn lại 66.9%
+   Mỗi nút kề đóng góp trung bình gấp 26.9 lần một nút không kề
+   5 cảm biến khác ảnh hưởng nhiều nhất: 5817 (kề), 6071 (kề), 6056 (kề), 1514, 2521
+========================================================================
+ XAI 3: ĐỒ THỊ HỌC ĐƯỢC SO VỚI MẠNG ĐƯỜNG THẬT
+========================================================================
+BigST gốc: trọng số chú ý rơi vào nút kề trên đường = 0.69% (nếu chú ý đều: 0.67%, gấp 1.0 lần); trong 5 nút được chú ý nhất, 1.0% là nút kề trên đường; trọng số tự chú ý 0.11%
+   5 nút cảm biến 6072 chú ý nhiều nhất: 1514, 3164, 1739, 9025, 9079
+BigST cải tiến (A+B): trọng số chú ý rơi vào nút kề trên đường = 0.68% (nếu chú ý đều: 0.67%, gấp 1.0 lần); trong 5 nút được chú ý nhất, 1.3% là nút kề trên đường; trọng số tự chú ý 0.11%
+   5 nút cảm biến 6072 chú ý nhiều nhất: 9488, 4336, 1514, 8940, 7224
